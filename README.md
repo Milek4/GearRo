@@ -3,7 +3,7 @@ Official GearRo repository | Play any game with your shifter! Oficjalne repozyto
 
 ## Najnowsza wersja: 2.2
 
-[# ◀ Pobierz GearRo ▶](https://github.com/Milek4/GearRo/releases/download/2.2/GearRo.exe)
+# [◀ Pobierz GearRo ▶](https://github.com/Milek4/GearRo/releases/download/2.2/GearRo.exe)
 
 # Hejka!
 Po raz pierwszy w historii zdarza się taka sytuacja, kiedy w jednym miesiącu wypuszczane są dwie wersje!
