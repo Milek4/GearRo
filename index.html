@@ -92,6 +92,7 @@
       transition: color 0.22s ease, text-shadow 0.22s ease;
     }
 
+    /* Main Container */
     .container {
       width: 100%;
       max-width: 880px;
@@ -100,6 +101,7 @@
       flex: 1;
     }
 
+    /* 2. Hero Section */
     .hero {
       text-align: center;
       padding: 84px 0 72px;
@@ -190,7 +192,6 @@
       transform: translateY(0) scale(0.985);
     }
 
-
     .sections-stack {
       display: flex;
       flex-direction: column;
@@ -230,6 +231,7 @@
       font-weight: 600;
     }
 
+    /* 3. Bento Grid (3 Feature Tiles) */
     .bento-grid {
       margin-top: 24px;
       display: grid;
@@ -278,7 +280,7 @@
       line-height: 1.6;
     }
 
-    /* 4. YouTube & Community Actions */
+
     .community-actions {
       margin-top: 24px;
       display: flex;
@@ -441,6 +443,7 @@
 </head>
 <body>
 
+  <!-- 1. GÓRNY PASEK "GearRo" -->
   <header class="top-navbar">
     <a href="#" class="brand-logo" aria-label="GearRo">
       <span class="brand-name">GearRo</span>
@@ -476,7 +479,7 @@
 
     <div class="sections-stack">
 
-      <!-- 3. SEKCJA: O PROGRAMIE GEARRO (MINIMALISTYCZNE KARTY BENTO) -->
+      <!-- 3. SEKCJA: O PROGRAMIE GEARRO -->
       <section class="minimal-card" aria-labelledby="sec-about">
         <h2 id="sec-about" class="section-heading">O programie GearRo</h2>
         <p class="section-text">
@@ -576,6 +579,16 @@
               />
               <span class="trusted-nick">Johnny_PCD</span>
             </a>
+
+            <a href="https://youtu.be/a0ZQFtmLgqg?si=Wi41YsH6ce3Gu32I" target="_blank" rel="noopener noreferrer" class="trusted-creator">
+              <img
+                src="https://yt3.googleusercontent.com/mbHry-bQ6mZeK8VzClzUVhoq2r30bzz7_yrjUiFX0Ggfh4Xv4Bwd8ZAof-WaHkBqH45oncCJakE=s72-c-k-c0x00ffffff-no-rj"
+                alt="Awatar JASIX13_Official"
+                class="trusted-avatar"
+                onerror="this.onerror=null;this.src='https://placehold.co/96x96/23313f/00d2ff?text=DD';"
+              />
+              <span class="trusted-nick">JASIX13_Official</span>
+            </a>
           </div>
         </div>
       </section>
@@ -610,7 +623,7 @@
     </div>
   </main>
 
-  <!-- 6. STOPKA -->
+  <!-- 6. STOPKA (FOOTER) -->
   <footer>
     <a href="https://github.com/Milek4/GearRo" target="_blank" rel="noopener noreferrer">Repozytorium GitHub — GearRo</a>
     <span>Autor: Miłek</span>
