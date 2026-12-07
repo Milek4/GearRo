@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GearRo 3.0 — Zagraj w dowolną grę swoim shifterem</title>
+  <meta name="description" content="Oficjalna strona programu GearRo | Zagraj w dowolną grę swoim shifterem." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #1b2631;
+      --bg-surface: #23313f;
+      --border-subtle: #394d61;
+      --border-line: #2b3b4b;
+      --text-primary: #ffffff;
+      --text-secondary: #9fb1c4;
+      --cyan-accent: #00d2ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: radial-gradient(circle at 50% 0%, rgba(0, 210, 255, 0.08) 0%, transparent 55%);
+    }
+
+    ::selection {
+      background: rgba(0, 210, 255, 0.25);
+      color: #ffffff;
+    }
+
+    /* Neon Cyan Glow matching GearRo 3.0 UI */
+    .cyan-glow {
+      color: var(--cyan-accent);
+      text-shadow: 0 0 14px rgba(0, 210, 255, 0.8);
+    }
+
+    /* Clean white state when version switches to 2.2 */
+    .version-white {
+      color: #ffffff;
+      text-shadow: none;
+    }
+
+    /* 1. Top Navbar — ONLY Logo "GearRo" + scrambling version 3.0 / 2.2 */
+    .top-navbar {
+      width: 100%;
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border-line);
+      background-color: rgba(27, 38, 49, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .brand-name {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-version {
+      display: inline-block;
+      min-width: 2.3em;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      transition: color 0.22s ease, text-shadow 0.22s ease;
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+      flex: 1;
+    }
+
+    /* 2. Hero Section */
+    .hero {
+      text-align: center;
+      padding: 84px 0 72px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.85rem, 7.5vw, 4.75rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+    }
+
+    .countdown-label {
+      margin-top: 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .countdown-timer {
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(2.6rem, 8vw, 4.8rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      text-shadow: 0 0 28px rgba(0, 210, 255, 0.2);
+    }
+
+    .hero-subtitle {
+      margin-top: 22px;
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .hero-cta-wrap {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cta-meta {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    /* GearRo Pill Button */
+    .gearro-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 13px 30px;
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .gearro-pill:hover {
+      border-color: var(--cyan-accent);
+      background-color: #293949;
+      box-shadow: 0 0 24px rgba(0, 210, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .gearro-pill:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    /* Sections Stack */
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-bottom: 88px;
+    }
+
+    .minimal-card {
+      background-color: rgba(35, 49, 63, 0.62);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 34px;
+      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .minimal-card:hover {
+      border-color: rgba(0, 210, 255, 0.42);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+    }
+
+    .section-heading {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-text {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    .section-text strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* 3. Bento Grid (3 Feature Tiles) */
+    .bento-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .bento-tile {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+
+    .bento-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 210, 255, 0.5);
+    }
+
+    .bento-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: rgba(0, 210, 255, 0.1);
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      color: var(--cyan-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bento-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .bento-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* 4. YouTube & Community Actions */
+    .community-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .subtle-link {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .subtle-link:hover {
+      color: var(--cyan-accent);
+      border-bottom-color: var(--cyan-accent);
+    }
+
+    /* 5. Exact 5-Step Installation List */
+    .install-steps {
+      list-style: none;
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.99rem;
+      color: #dce7f2;
+      line-height: 1.65;
+    }
+
+    .step-badge {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--cyan-accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    /* 6. Minimal Footer */
+    footer {
+      border-top: 1px solid var(--border-line);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--cyan-accent);
+    }
+
+    @media (max-width: 760px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-navbar {
+        padding: 14px 20px;
+      }
+      .hero {
+        padding: 58px 0 48px;
+      }
+      .minimal-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. GÓRNY PASEK (HEADER) — Wyłącznie logo "GearRo" + szyfrowana wersja 3.0 / 2.2 -->
+  <header class="top-navbar">
+    <a href="#" class="brand-logo" aria-label="GearRo">
+      <span class="brand-name">GearRo</span>
+      <span id="navBrandVersion" class="brand-version cyan-glow">3.0</span>
+    </a>
+  </header>
+
+  <main class="container">
+    <!-- 2. SEKCJA GŁÓWNA (HERO) -->
+    <section class="hero">
+      <h1 class="hero-title">
+        <span>GearRo</span>
+        <span class="cyan-glow">3.0</span>
+      </h1>
+
+      <p class="countdown-label">Zostało:</p>
+      <div class="countdown-timer" aria-label="Zostało: XX:XX:XX">XX:XX:XX</div>
+
+      <p class="hero-subtitle">Zagraj w dowolną grę swoim shifterem.</p>
+
+      <div class="hero-cta-wrap">
+        <a href="https://github.com/Milek4/GearRo/releases/download/2.2/GearRo.exe" class="gearro-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color: #00d2ff;" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Pobierz GearRo</span>
+        </a>
+        <span class="cta-meta">Aktualna wersja: 2.2 • Windows (GearRo.exe)</span>
+      </div>
+    </section>
+
+    <div class="sections-stack">
+
+      <!-- 3. SEKCJA: O PROGRAMIE GEARRO (MINIMALISTYCZNE KARTY BENTO) -->
+      <section class="minimal-card" aria-labelledby="sec-about">
+        <h2 id="sec-about" class="section-heading">O programie GearRo</h2>
+        <p class="section-text">
+          <strong>GearRo</strong> to darmowy program pozwalający grać na fizycznym shifterze w dowolną grę obsługującą zmianę biegów z klawiatury (np. <strong>Roblox</strong>, <strong>Polish Car Driving</strong>), nawet bez natywnego wsparcia dla shiftera.
+        </p>
+
+        <div class="bento-grid">
+          <article class="bento-tile">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/>
+                <circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>
+                <path d="M6 8v8M12 8v8M18 8v8M6 12h12"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">Pełna kontrola nad skrzynią</h3>
+            <p class="bento-desc">
+              Konfiguracja klawiszy zmiany biegów w górę i w dół, liczby biegów pojazdu oraz trybu biegu jałowego (luzu).
+            </p>
+          </article>
+
+          <article class="bento-tile">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">Precyzyjne opóźnienia</h3>
+            <p class="bento-desc">
+              Regulacja opóźnienia wstępnego i końcowego oraz czasu akceleracji i redukcji przy przeskoku o kilka biegów.
+            </p>
+          </article>
+
+          <article class="bento-tile">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">Eksport i import gotowych konfiguracji</h3>
+            <p class="bento-desc">
+              Błyskawiczne udostępnianie i wczytywanie gotowych konfiguracji między znajomymi jednym kliknięciem.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. SEKCJA: YOUTUBE I SPOŁECZNOŚĆ -->
+      <section class="minimal-card" aria-labelledby="sec-community">
+        <h2 id="sec-community" class="section-heading">YouTube i społeczność</h2>
+        <p class="section-text">
+          Zobacz oficjalny materiał wideo prezentujący działanie i konfigurację programu, śledź aktualności na karcie <strong>Społeczność</strong> na YouTube (kanał <strong>Miłek</strong>) oraz dołącz do serwera <strong>Discord Ancymonki</strong>, gdzie użytkownicy wymieniają się gotowymi konfiguracjami do różnych gier.
+        </p>
+        <div class="community-actions">
+          <a href="https://www.youtube.com/watch?v=fIWp_K_R6ts" target="_blank" rel="noopener noreferrer" class="gearro-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color: #00d2ff;" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>Obejrzyj film na YouTube</span>
+          </a>
+          <a href="https://discord.com/invite/ArTdzWc" target="_blank" rel="noopener noreferrer" class="subtle-link">
+            Discord Ancymonki (gotowe konfiguracje) →
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. SEKCJA: JAK ZAINSTALOWAĆ -->
+      <section class="minimal-card" aria-labelledby="sec-install">
+        <h2 id="sec-install" class="section-heading">Jak zainstalować</h2>
+        <ol class="install-steps">
+          <li class="install-step">
+            <span class="step-badge">1</span>
+            <span>Pobierz GearRo z przycisku wyżej</span>
+          </li>
+          <li class="install-step">
+            <span class="step-badge">2</span>
+            <span>Uruchom program</span>
+          </li>
+          <li class="install-step">
+            <span class="step-badge">3</span>
+            <span>Jeżeli otrzymasz komunikat, że program nie jest bezpieczny, spokojnie jest! I absolutnie ci to gwarantuje ja - Miłek</span>
+          </li>
+          <li class="install-step">
+            <span class="step-badge">4</span>
+            <span>Odpowiednio skonfiguruj program (bardziej szczegółową instrukcję znajdziesz w filmiku YouTube)</span>
+          </li>
+          <li class="install-step">
+            <span class="step-badge">5</span>
+            <span>Ciesz się z gry ze swoim shifterem</span>
+          </li>
+        </ol>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 6. STOPKA (FOOTER) -->
+  <footer>
+    <a href="https://github.com/Milek4/GearRo" target="_blank" rel="noopener noreferrer">Repozytorium GitHub — GearRo</a>
+    <span>Autor: Miłek</span>
+  </footer>
+
+  <!-- SKRYPT: Efekt deszyfracji wersji co 2 sekundy (3.0 <-> 2.2) -->
+  <script>
+    const GLYPHS = '#@$%&01X*+=-<>';
+
+    function runVersionScramble(el, targetText, isCyan, duration = 450) {
+      if (!el || el.dataset.scrambling === 'true') return;
+      el.dataset.scrambling = 'true';
+
+      if (isCyan) {
+        el.classList.remove('version-white');
+        el.classList.add('cyan-glow');
+      } else {
+        el.classList.remove('cyan-glow');
+        el.classList.add('version-white');
+      }
+
+      const startTime = performance.now();
+      const length = targetText.length;
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const lockedChars = Math.floor(progress * length);
+
+        let result = '';
+        for (let i = 0; i < length; i++) {
+          if (targetText[i] === '.') {
+            result += '.';
+          } else if (i < lockedChars) {
+            result += targetText[i];
+          } else {
+            result += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          }
+        }
+
+        el.textContent = result;
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = targetText;
+          el.dataset.scrambling = 'false';
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    const navVerEl = document.getElementById('navBrandVersion');
+    let showingThree = true;
+
+    setInterval(() => {
+      showingThree = !showingThree;
+      if (showingThree) {
+        runVersionScramble(navVerEl, '3.0', true, 450);
+      } else {
+        runVersionScramble(navVerEl, '2.2', false, 450);
+      }
+    }, 2000);
+  </script>
+</body>
+</html>
