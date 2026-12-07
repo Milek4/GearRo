@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GearRo 3.0 — Zagraj w dowolną grę swoim shifterem</title>
-  <meta name="description" content="Oficjalna strona programu GearRo | Zagraj w dowolną grę swoim shifterem." />
+  <title>GearRo</title>
+  <meta name="description" content="Oficjalna strona programu GearRo" />
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -46,19 +45,16 @@
       color: #ffffff;
     }
 
-    /* Neon Cyan Glow matching GearRo 3.0 UI */
     .cyan-glow {
       color: var(--cyan-accent);
       text-shadow: 0 0 14px rgba(0, 210, 255, 0.8);
     }
 
-    /* Clean white state when version switches to 2.2 */
     .version-white {
       color: #ffffff;
       text-shadow: none;
     }
 
-    /* 1. Top Navbar — ONLY Logo "GearRo" + scrambling version 3.0 / 2.2 */
     .top-navbar {
       width: 100%;
       padding: 18px 28px;
@@ -96,7 +92,6 @@
       transition: color 0.22s ease, text-shadow 0.22s ease;
     }
 
-    /* Main Container */
     .container {
       width: 100%;
       max-width: 880px;
@@ -105,7 +100,6 @@
       flex: 1;
     }
 
-    /* 2. Hero Section */
     .hero {
       text-align: center;
       padding: 84px 0 72px;
@@ -116,6 +110,14 @@
       font-weight: 900;
       letter-spacing: -0.035em;
       line-height: 1.06;
+    }
+
+    .hero-version {
+      display: inline-block;
+      min-width: 1.72em;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.22s ease, text-shadow 0.22s ease;
     }
 
     .countdown-label {
@@ -159,7 +161,6 @@
       letter-spacing: 0.01em;
     }
 
-    /* GearRo Pill Button */
     .gearro-pill {
       display: inline-flex;
       align-items: center;
@@ -189,7 +190,7 @@
       transform: translateY(0) scale(0.985);
     }
 
-    /* Sections Stack */
+
     .sections-stack {
       display: flex;
       flex-direction: column;
@@ -229,7 +230,6 @@
       font-weight: 600;
     }
 
-    /* 3. Bento Grid (3 Feature Tiles) */
     .bento-grid {
       margin-top: 24px;
       display: grid;
@@ -302,7 +302,67 @@
       border-bottom-color: var(--cyan-accent);
     }
 
-    /* 5. Exact 5-Step Installation List */
+    .trusted-divider {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .trusted-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+
+    .trusted-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .trusted-creator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      padding: 10px 14px;
+      border-radius: 16px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s ease, background-color 0.24s ease;
+    }
+
+    .trusted-creator:hover {
+      transform: translateY(-4px);
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .trusted-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      transition: border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .trusted-creator:hover .trusted-avatar {
+      border-color: var(--cyan-accent);
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.38);
+    }
+
+    .trusted-nick {
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
     .install-steps {
       list-style: none;
       margin-top: 18px;
@@ -337,7 +397,6 @@
       margin-top: 1px;
     }
 
-    /* 6. Minimal Footer */
     footer {
       border-top: 1px solid var(--border-line);
       padding: 28px 24px;
@@ -382,7 +441,6 @@
 </head>
 <body>
 
-  <!-- 1. GÓRNY PASEK (HEADER) — Wyłącznie logo "GearRo" + szyfrowana wersja 3.0 / 2.2 -->
   <header class="top-navbar">
     <a href="#" class="brand-logo" aria-label="GearRo">
       <span class="brand-name">GearRo</span>
@@ -395,7 +453,7 @@
     <section class="hero">
       <h1 class="hero-title">
         <span>GearRo</span>
-        <span class="cyan-glow">3.0</span>
+        <span id="heroVer" class="hero-version cyan-glow">3.0</span>
       </h1>
 
       <p class="countdown-label">Zostało:</p>
@@ -471,7 +529,7 @@
       <section class="minimal-card" aria-labelledby="sec-community">
         <h2 id="sec-community" class="section-heading">YouTube i społeczność</h2>
         <p class="section-text">
-          Zobacz oficjalny materiał wideo prezentujący działanie i konfigurację programu, śledź aktualności na karcie <strong>Społeczność</strong> na YouTube (kanał <strong>Miłek</strong>) oraz dołącz do serwera <strong>Discord Ancymonki</strong>, gdzie użytkownicy wymieniają się gotowymi konfiguracjami do różnych gier.
+          Zobacz oficjalny materiał wideo Miłka (<em>„GearRo - Czyli jak zagrać na shifterze w Robloxa?”</em>) prezentujący działanie i konfigurację programu, śledź aktualności na karcie <strong>Społeczność</strong> na YouTube oraz dołącz do serwera <strong>Discord Ancymonki</strong>, gdzie użytkownicy wymieniają się gotowymi konfiguracjami i służą pomocą.
         </p>
         <div class="community-actions">
           <a href="https://www.youtube.com/watch?v=fIWp_K_R6ts" target="_blank" rel="noopener noreferrer" class="gearro-pill">
@@ -483,6 +541,42 @@
           <a href="https://discord.com/invite/ArTdzWc" target="_blank" rel="noopener noreferrer" class="subtle-link">
             Discord Ancymonki (gotowe konfiguracje) →
           </a>
+        </div>
+
+        <!-- Podsekcja: Zaufali GearRo -->
+        <div class="trusted-divider">
+          <h3 class="trusted-heading">Zaufali GearRo:</h3>
+          <div class="trusted-list">
+            <a href="https://youtu.be/Qx_mWYaF7Ew?si=pOK7n_z-RfKVRBkn" target="_blank" rel="noopener noreferrer" class="trusted-creator">
+              <img
+                src="https://yt3.googleusercontent.com/G_rYbMPNfnRW9xtdjHYzcEAgMKc53OCxEBZZnAw1HsfSSE04rhyEFXhmqZVshFctEfVPcUvy=s72-c-k-c0x00ffffff-no-rj"
+                alt="Awatar Bartol game"
+                class="trusted-avatar"
+                onerror="this.onerror=null;this.src='https://placehold.co/96x96/23313f/00d2ff?text=BG';"
+              />
+              <span class="trusted-nick">Bartol game</span>
+            </a>
+
+            <a href="https://youtu.be/0AFpBkSIf9s?si=_xeFMYcEXbLVfqCY" target="_blank" rel="noopener noreferrer" class="trusted-creator">
+              <img
+                src="https://yt3.googleusercontent.com/Rx9tQjNYmysUrmius5ORcZF29CajQ_FA5GSVb31cVjO5Lk7HP9aoOXT24k4uIRRZXhYK2_j7sYc=s72-c-k-c0x00ffffff-no-rj"
+                alt="Awatar Doktor_Driver"
+                class="trusted-avatar"
+                onerror="this.onerror=null;this.src='https://placehold.co/96x96/23313f/00d2ff?text=DD';"
+              />
+              <span class="trusted-nick">Doktor_Driver</span>
+            </a>
+
+            <a href="https://youtu.be/uBrPesES2xA?si=lxVpRbBpFBmu9F39" target="_blank" rel="noopener noreferrer" class="trusted-creator">
+              <img
+                src="https://yt3.googleusercontent.com/7qIriscq00MDsxLsVRso8xXH_O_53kk6upMtoZbfsl-_Jt5YmuY-vHQno-jpp0GiiNMdzu_d=s72-c-k-c0x00ffffff-no-rj"
+                alt="Awatar Johnny_PCD"
+                class="trusted-avatar"
+                onerror="this.onerror=null;this.src='https://placehold.co/96x96/23313f/00d2ff?text=JP';"
+              />
+              <span class="trusted-nick">Johnny_PCD</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -516,13 +610,12 @@
     </div>
   </main>
 
-  <!-- 6. STOPKA (FOOTER) -->
+  <!-- 6. STOPKA -->
   <footer>
     <a href="https://github.com/Milek4/GearRo" target="_blank" rel="noopener noreferrer">Repozytorium GitHub — GearRo</a>
     <span>Autor: Miłek</span>
   </footer>
 
-  <!-- SKRYPT: Efekt deszyfracji wersji co 2 sekundy (3.0 <-> 2.2) -->
   <script>
     const GLYPHS = '#@$%&01X*+=-<>';
 
@@ -571,14 +664,17 @@
     }
 
     const navVerEl = document.getElementById('navBrandVersion');
+    const heroVerEl = document.getElementById('heroVer');
     let showingThree = true;
 
     setInterval(() => {
       showingThree = !showingThree;
       if (showingThree) {
         runVersionScramble(navVerEl, '3.0', true, 450);
+        runVersionScramble(heroVerEl, '3.0', true, 450);
       } else {
         runVersionScramble(navVerEl, '2.2', false, 450);
+        runVersionScramble(heroVerEl, '2.2', false, 450);
       }
     }, 2000);
   </script>
